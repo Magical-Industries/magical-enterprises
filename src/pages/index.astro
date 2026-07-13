@@ -1,0 +1,500 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoreCard from '../components/StoreCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CTA from '../components/CTA.astro';
+import { site, stores, featuredProducts, expertise, about } from '../data/site';
+---
+
+<BaseLayout>
+  <!-- Hero — original Magical Enterprises factory illustration -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-image"></div>
+      <div class="hero-bg-scrim"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{site.name}</p>
+        <h1>
+          <span class="gold-text">Printed magic</span>
+          <br />for everyday wizards.
+        </h1>
+        <p class="lead">
+          A family-built company designing and manufacturing delightful products —
+          from glowing 3D-printed lamps to playful merch. One brand. Three storefronts.
+          Endless spark.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/stores/">Shop our stores</a>
+          <a class="btn btn-ghost" href="/about/">Our story</a>
+        </div>
+        <ul class="hero-stats" aria-label="Highlights">
+          <li>
+            <strong>3</strong>
+            <span>storefronts</span>
+          </li>
+          <li>
+            <strong>USA</strong>
+            <span>designed & made</span>
+          </li>
+          <li>
+            <strong>7</strong>
+            <span>craft disciplines</span>
+          </li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="logo-orb">
+          <img
+            src="/images/logo.png"
+            alt="Magical Enterprises logo"
+            width="420"
+            height="278"
+            class="hero-logo"
+          />
+        </div>
+        <div class="float-card float-a">
+          <img src="/images/products/shopify/winter-village-lamp.webp" alt="" width="120" height="120" />
+        </div>
+        <div class="float-card float-b">
+          <img src="/images/products/etsy/star1.png" alt="" width="100" height="130" />
+        </div>
+        <div class="float-card float-c">
+          <img src="/images/products/shopify/reindeer-lamp.webp" alt="" width="110" height="110" />
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#stores" aria-label="Scroll to storefronts">
+      <span>Discover</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </section>
+
+  <!-- Stores -->
+  <section class="section" id="stores">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Store hub</p>
+        <h2>Where the magic ships from</h2>
+        <p>
+          Choose the storefront that fits how you like to shop — handcrafted originals,
+          our flagship collection, or print-on-demand merch.
+        </p>
+      </div>
+      <div class="grid-3">
+        {stores.map((store) => (
+          <div class="reveal">
+            <StoreCard store={store} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured products -->
+  <section class="section products-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Featured products</p>
+        <h2>Top picks from the workshop</h2>
+        <p>A glimpse of what everyday wizards are taking home right now.</p>
+      </div>
+      <div class="product-grid">
+        {
+          featuredProducts.map((product) => {
+            const store = stores.find((s) => s.name === product.store);
+            return (
+              <div class="reveal">
+                <ProductCard product={product} href={store?.href} />
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- About teaser -->
+  <section class="section about-teaser">
+    <div class="container about-grid">
+      <div class="about-panel reveal">
+        <p class="section-label">About us</p>
+        <h2>{about.heading}</h2>
+        <p>{about.body}</p>
+        <a class="btn btn-ghost" href="/about/">More about Magical Enterprises</a>
+      </div>
+      <div class="expertise reveal">
+        <h3>Our magic includes</h3>
+        <ul>
+          {expertise.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(100vh, 920px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-h) + 2.5rem) 0 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* Original site hero art: MagicalEnterprisesLogoFull (factory / sunset) */
+  .hero-bg-image {
+    position: absolute;
+    inset: 0;
+    background:
+      url('/images/backgrounds/hero-bg.jpg') center 30% / cover no-repeat;
+    transform: scale(1.02);
+  }
+
+  /*
+   * Readability treatment: keep the art vivid on the right,
+   * darken the copy side + bottom so text and CTAs stay clear.
+   */
+  .hero-bg-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      /* left-weighted veil for headline column */
+      linear-gradient(
+        100deg,
+        rgba(7, 4, 15, 0.92) 0%,
+        rgba(7, 4, 15, 0.78) 32%,
+        rgba(14, 10, 26, 0.45) 58%,
+        rgba(14, 10, 26, 0.28) 78%,
+        rgba(7, 4, 15, 0.4) 100%
+      ),
+      /* top / header area */
+      linear-gradient(180deg, rgba(7, 4, 15, 0.55) 0%, transparent 28%),
+      /* fade into page background */
+      linear-gradient(180deg, transparent 45%, rgba(7, 4, 15, 0.75) 78%, var(--void) 100%),
+      /* subtle purple tint so it stays on-brand */
+      radial-gradient(ellipse 70% 60% at 70% 40%, rgba(57, 39, 110, 0.15), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-copy .lead,
+  .hero-copy .eyebrow,
+  .hero-stats span {
+    text-shadow: 0 2px 18px rgba(7, 4, 15, 0.85);
+  }
+
+  .hero-copy h1 {
+    text-shadow: 0 4px 28px rgba(7, 4, 15, 0.55);
+  }
+
+  @media (max-width: 959px) {
+    .hero-bg-image {
+      background-position: center 25%;
+    }
+
+    .hero-bg-scrim {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(7, 4, 15, 0.72) 0%,
+          rgba(7, 4, 15, 0.55) 35%,
+          rgba(7, 4, 15, 0.78) 70%,
+          var(--void) 100%
+        ),
+        radial-gradient(ellipse 90% 50% at 50% 20%, rgba(57, 39, 110, 0.2), transparent 60%);
+    }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    margin-bottom: 1.1rem;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    max-width: 34rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2rem;
+    list-style: none;
+    margin: 2.25rem 0 0;
+    padding: 0;
+  }
+
+  .hero-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hero-stats strong {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    color: var(--cream);
+    font-weight: 550;
+  }
+
+  .hero-stats span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 22rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .logo-orb {
+    width: min(100%, 22rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 40% 35%, rgba(240, 193, 75, 0.18), transparent 45%),
+      radial-gradient(circle at 60% 70%, rgba(91, 61, 158, 0.45), transparent 55%),
+      rgba(14, 10, 26, 0.6);
+    border: 1px solid rgba(240, 193, 75, 0.18);
+    box-shadow: var(--glow-purple), inset 0 0 60px rgba(91, 61, 158, 0.25);
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .hero-logo {
+    width: 72%;
+    height: auto;
+    filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+  }
+
+  .float-card {
+    position: absolute;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(240, 193, 75, 0.22);
+    background: #0a0614;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    padding: 0.4rem;
+  }
+
+  .float-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .float-a {
+    top: 8%;
+    right: 6%;
+    animation: float 6s ease-in-out infinite 0.4s;
+  }
+
+  .float-b {
+    bottom: 12%;
+    left: 4%;
+    width: 5rem;
+    height: 6.2rem;
+    animation: float 7.5s ease-in-out infinite 0.8s;
+  }
+
+  .float-c {
+    bottom: 18%;
+    right: 10%;
+    animation: float 6.8s ease-in-out infinite 1.2s;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .scroll-cue:hover {
+    color: var(--gold);
+  }
+
+  .scroll-cue svg {
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  .products-section {
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(57, 39, 110, 0.25), transparent 70%);
+  }
+
+  .product-grid {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 560px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .about-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .about-panel {
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(30, 22, 48, 0.85), rgba(14, 10, 26, 0.9));
+  }
+
+  .about-panel h2 {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-panel p {
+    margin-bottom: 1.5rem;
+  }
+
+  .expertise {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    border-radius: var(--radius);
+    border: 1px solid rgba(224, 90, 72, 0.22);
+    background:
+      linear-gradient(160deg, rgba(224, 90, 72, 0.12), rgba(14, 10, 26, 0.92));
+  }
+
+  .expertise h3 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.1rem;
+  }
+
+  .expertise ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .expertise li {
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 700px) {
+    .float-card {
+      display: none;
+    }
+
+    .hero-visual {
+      min-height: 16rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-orb,
+    .float-card,
+    .scroll-cue svg {
+      animation: none;
+    }
+  }
+</style>

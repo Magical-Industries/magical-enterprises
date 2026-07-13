@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page wandered off the map.">
+  <section class="section not-found" id="top">
+    <div class="container">
+      <p class="section-label">404</p>
+      <h1>This spell <span class="gold-text">fizzled</span>.</h1>
+      <p class="lead">
+        The page you’re looking for doesn’t exist — or it took a broom somewhere else.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">Back home</a>
+        <a class="btn btn-ghost" href="/stores/">Browse stores</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--header-h) + 2rem);
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    max-width: 28rem;
+    margin-bottom: 1.75rem;
+  }
+</style>

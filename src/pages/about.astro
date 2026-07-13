@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTA from '../components/CTA.astro';
+import { site, about, expertise } from '../data/site';
+---
+
+<BaseLayout
+  title="About"
+  description="Magical Enterprises is a family business designing and manufacturing quality products in the USA — 3D printing, CAD, electronics, and more."
+>
+  <section class="page-hero" id="top">
+    <div class="container">
+      <p class="section-label">About Magical Enterprises</p>
+      <h1>Professional craft.<br /><span class="gold-text">A little bit of magic.</span></h1>
+      <p class="lead">
+        We’re building a brand from the ground up — quality first, delight always.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story-grid">
+      <div class="story reveal">
+        <h2>{about.heading}</h2>
+        <p>{about.body}</p>
+        <p>{about.magic}</p>
+        <p>
+          From CAD sketches to finished pieces on your shelf, every product is shaped with
+          care — and a wink of whimsy that matches the name on the label.
+        </p>
+      </div>
+      <aside class="side-panel reveal">
+        <img src="/images/logo.png" alt={site.name} width="280" height="185" class="side-logo" />
+        <p class="side-tag">{site.tagline}</p>
+        <dl>
+          <div>
+            <dt>Based</dt>
+            <dd>United States</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Design & manufacturing</dd>
+          </div>
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section expertise-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Expertise</p>
+        <h2>What we bring to the workbench</h2>
+        <p>
+          Multiple production methods and materials, one standard: products that feel
+          special in your hands.
+        </p>
+      </div>
+      <ul class="expertise-grid">
+        {
+          expertise.map((item, i) => (
+            <li class="reveal expertise-card" style={`--i:${i}`}>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{item}</h3>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container values-grid">
+      <article class="value card reveal">
+        <h3>Delight by design</h3>
+        <p>
+          We chase that small moment when a product makes someone smile — pixel stars,
+          glowing villages, designs that spark conversation.
+        </p>
+      </article>
+      <article class="value card reveal">
+        <h3>Made with intention</h3>
+        <p>
+          Family-built means short feedback loops, high ownership, and care at every
+          step — from first prototype to the package on your doorstep.
+        </p>
+      </article>
+      <article class="value card reveal">
+        <h3>Wherever you shop</h3>
+        <p>
+          Meet us on Etsy for handcrafted pieces, our Shopify flagship for the full
+          collection, or Redbubble for wearable art.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <CTA
+    title="Want to collaborate or say hello?"
+    subtitle="Product feedback, wholesale ideas, or just wizard-to-wizard talk — we’re listening."
+  />
+</BaseLayout>
+
+<style>
+  .story-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  .story h2 {
+    margin-bottom: 1rem;
+  }
+
+  .story p {
+    font-size: 1.08rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .side-panel {
+    padding: 2rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background:
+      linear-gradient(160deg, rgba(57, 39, 110, 0.35), rgba(14, 10, 26, 0.95));
+    text-align: center;
+  }
+
+  .side-logo {
+    width: 11rem;
+    height: auto;
+    margin: 0 auto 1rem;
+    filter: drop-shadow(0 0 20px rgba(240, 193, 75, 0.25));
+  }
+
+  .side-tag {
+    font-family: var(--font-display);
+    color: var(--cream);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  dl {
+    text-align: left;
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .expertise-section {
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(91, 61, 158, 0.2), transparent 70%);
+  }
+
+  .expertise-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 600px) {
+    .expertise-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .expertise-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .expertise-card {
+    padding: 1.4rem 1.35rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: rgba(22, 16, 34, 0.8);
+    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  .expertise-card:hover {
+    border-color: rgba(240, 193, 75, 0.3);
+    transform: translateY(-3px);
+  }
+
+  .num {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.85;
+  }
+
+  .expertise-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .values-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 800px) {
+    .values-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .value {
+    padding: 1.6rem 1.45rem;
+  }
+
+  .value h3 {
+    margin-bottom: 0.55rem;
+    color: var(--cream);
+  }
+</style>

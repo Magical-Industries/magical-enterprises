@@ -1,0 +1,165 @@
+---
+import { site, about } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">
+        <img src="/images/logo.png" alt={site.name} width="140" height="92" />
+      </a>
+      <p class="tagline">{site.tagline}</p>
+      <p class="magic">{about.magic}</p>
+    </div>
+
+    <div>
+      <h3>Explore</h3>
+      <ul>
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href}>{item.name}</a>
+          </li>
+        ))}
+        <li>
+          <a href={site.blog} target="_blank" rel="noopener noreferrer">Blog</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Stores</h3>
+      <ul>
+        <li>
+          <a href="/stores/etsy/">Etsy</a>
+        </li>
+        <li>
+          <a href="/stores/shopify/">Shopify</a>
+        </li>
+        <li>
+          <a href="/stores/redbubble/">Redbubble</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Connect</h3>
+      <ul>
+        <li>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        {
+          site.social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {site.name}. Designed & manufactured in the USA.</p>
+    <a href="#top" class="to-top">Back to top ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 2rem;
+    padding: 4rem 0 2rem;
+    border-top: 1px solid var(--border);
+    background:
+      linear-gradient(180deg, transparent, rgba(57, 39, 110, 0.18)),
+      var(--ink);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.4fr;
+  }
+
+  @media (min-width: 720px) {
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    }
+  }
+
+  .footer-logo {
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-decoration: none;
+  }
+
+  .footer-logo img {
+    width: 8.5rem;
+    height: auto;
+    filter: drop-shadow(0 0 16px rgba(240, 193, 75, 0.2));
+  }
+
+  .tagline {
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .magic {
+    font-size: 0.95rem;
+    max-width: 18rem;
+  }
+
+  h3 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    margin-bottom: 0.55rem;
+  }
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: var(--cream);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+
+  .to-top {
+    color: var(--gold);
+  }
+</style>

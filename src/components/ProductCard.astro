@@ -1,0 +1,110 @@
+---
+import type { Product } from '../data/site';
+
+interface Props {
+  product: Product;
+  href?: string;
+}
+
+const { product, href } = Astro.props;
+const isExternal = Boolean(href?.startsWith('http'));
+---
+
+<article class="product-card card">
+  {
+    href ? (
+      <a
+        class="inner"
+        href={href}
+        target={isExternal ? '_blank' : undefined}
+        rel={isExternal ? 'noopener noreferrer' : undefined}
+      >
+        <div class="media">
+          <img src={product.image} alt={product.name} loading="lazy" width="480" height="480" />
+        </div>
+        <div class="body">
+          <span class="store-tag">{product.store}</span>
+          <h3>{product.name}</h3>
+          {product.blurb && <p>{product.blurb}</p>}
+        </div>
+      </a>
+    ) : (
+      <div class="inner">
+        <div class="media">
+          <img src={product.image} alt={product.name} loading="lazy" width="480" height="480" />
+        </div>
+        <div class="body">
+          <span class="store-tag">{product.store}</span>
+          <h3>{product.name}</h3>
+          {product.blurb && <p>{product.blurb}</p>}
+        </div>
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .product-card {
+    height: 100%;
+  }
+
+  .inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  a.inner:hover h3 {
+    color: var(--gold);
+  }
+
+  .media {
+    aspect-ratio: 1;
+    background:
+      radial-gradient(circle at 50% 60%, rgba(91, 61, 158, 0.25), transparent 60%),
+      #0a0614;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+    overflow: hidden;
+  }
+
+  .media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .product-card:hover .media img {
+    transform: scale(1.04);
+  }
+
+  .body {
+    padding: 1.15rem 1.25rem 1.35rem;
+  }
+
+  .store-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    color: var(--text);
+    transition: color 0.2s var(--ease);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+</style>

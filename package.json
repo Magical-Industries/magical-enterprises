@@ -1,0 +1,19 @@
+{
+  "name": "magical-enterprises",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Magical Enterprises — store hub & company home",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.12.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

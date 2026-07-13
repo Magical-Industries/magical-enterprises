@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTA from '../../components/CTA.astro';
+import { stores } from '../../data/site';
+
+export function getStaticPaths() {
+  return stores.map((store) => ({
+    params: { slug: store.id },
+    props: { store },
+  }));
+}
+
+const { store } = Astro.props;
+const others = stores.filter((s) => s.id !== store.id);
+---
+
+<BaseLayout
+  title={store.name}
+  description={store.description}
+  ogImage={store.image}
+>
+  <section class="page-hero" id="top">
+    <div class="container hero-row">
+      <div>
+        <p class="section-label">{store.category} · E-store</p>
+        <h1>{store.name}</h1>
+        <p class="lead">{store.description}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={store.href} target="_blank" rel="noopener noreferrer">
+            {store.cta}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-ghost" href="/stores/">All stores</a>
+        </div>
+      </div>
+      <div class="hero-thumb reveal">
+        <img src={store.image} alt={`${store.name} storefront`} width="640" height="400" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Sample products</p>
+        <h2>From this storefront</h2>
+      </div>
+      <div class="product-grid">
+        {
+          store.products.map((product) => (
+            <div class="reveal">
+              <ProductCard product={product} href={store.href} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="store-cta reveal">
+        <a class="btn btn-coral" href={store.href} target="_blank" rel="noopener noreferrer">
+          Continue shopping on {store.name}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="section other-stores">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-label">Also explore</p>
+            <h2>Other Magical storefronts</h2>
+          </div>
+          <div class="other-grid">
+            {others.map((s) => (
+              <a class="other card reveal" href={s.internalHref}>
+                <img src={s.image} alt="" width="200" height="120" />
+                <div>
+                  <span class="chip">{s.category}</span>
+                  <h3>{s.name}</h3>
+                  <p>{s.blurb}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .hero-row {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero-row {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+
+  .hero-thumb {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--glow-purple);
+  }
+
+  .hero-thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 11;
+    object-fit: cover;
+  }
+
+  .product-grid {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 48rem;
+    }
+  }
+
+  .store-cta {
+    margin-top: 2.5rem;
+  }
+
+  .other-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 800px) {
+    .other-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .other {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1.1rem;
+    padding: 1rem;
+    text-decoration: none;
+    color: inherit;
+    align-items: center;
+  }
+
+  .other img {
+    width: 7.5rem;
+    height: 5.5rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .other h3 {
+    margin: 0.45rem 0 0.35rem;
+    color: var(--text);
+  }
+
+  .other p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .other:hover h3 {
+    color: var(--gold);
+  }
+</style>

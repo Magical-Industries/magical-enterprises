@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoreCard from '../../components/StoreCard.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CTA from '../../components/CTA.astro';
+import { stores, featuredProducts } from '../../data/site';
+---
+
+<BaseLayout
+  title="Store Fronts"
+  description="Shop Magical Enterprises on Etsy, Shopify, and Redbubble — handcrafted products, flagship collections, and printed merchandise."
+>
+  <section class="page-hero" id="top">
+    <div class="container">
+      <p class="section-label">Store fronts</p>
+      <h1>Your portal to <span class="gold-text">printed magic</span></h1>
+      <p class="lead">
+        Three storefronts. One brand. Pick your preferred marketplace and step into the workshop.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {stores.map((store) => (
+          <div class="reveal">
+            <StoreCard store={store} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Across all stores</p>
+        <h2>Featured products</h2>
+        <p>A quick look at favorites from each storefront.</p>
+      </div>
+      <div class="product-grid">
+        {
+          featuredProducts.map((product) => {
+            const store = stores.find((s) => s.name === product.store);
+            return (
+              <div class="reveal">
+                <ProductCard product={product} href={store?.internalHref} />
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</BaseLayout>
+
+<style>
+  .product-grid {
+    display: grid;
+    gap: 1.35rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 560px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
