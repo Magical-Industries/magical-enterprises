@@ -152,6 +152,38 @@ export const expertise = [
 
 export const featuredProducts: Product[] = stores.flatMap((s) => s.products);
 
+export const realmClash = {
+  name: 'Realm Clash',
+  tagline: 'Place. Clash. Capture.',
+  category: 'Trading card game',
+  blurb:
+    'A free-to-play tactical card battle on a 4×4 grid. Place wildlife, clash with directional arrows, chain combos, and win by total health — not just card count.',
+  description:
+    'Realm Clash is Magical Enterprises’ digital trading card game, designed to pair with our Wildlife Realms collectible cards. Battle friends or the CPU in the browser as a progressive web app.',
+  href: 'https://realmclash.magical.enterprises',
+  cta: 'Play Realm Clash',
+  logo: '/images/realm-clash/logo-mark.png',
+  logoFull: '/images/realm-clash/logo.png',
+  cards: [
+    {
+      src: '/images/realm-clash/cards/C02-front-lioness.jpg',
+      alt: 'Lioness wildlife trading card',
+    },
+    {
+      src: '/images/realm-clash/cards/C25-front-cheetah.jpg',
+      alt: 'Cheetah wildlife trading card',
+    },
+    {
+      src: '/images/realm-clash/cards/C03-front-african-elephant.jpg',
+      alt: 'African elephant wildlife trading card',
+    },
+    {
+      src: '/images/realm-clash/cards/C26-front-leopard.jpg',
+      alt: 'Leopard wildlife trading card',
+    },
+  ],
+};
+
 export const about = {
   heading: 'Designed and manufactured in the USA.',
   body: 'We are a family business, building our brand from the ground up with a focus on quality products that deliver a delightful experience. We take advantage of several production methods and types of materials to achieve that. We hope you like our products as much as we like making them.',

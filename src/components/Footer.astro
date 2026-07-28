@@ -1,5 +1,5 @@
 ---
-import { site, about } from '../data/site';
+import { site, about, realmClash } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -22,6 +22,9 @@ const year = new Date().getFullYear();
           </li>
         ))}
         <li>
+          <a href="/#realm-clash">{realmClash.name}</a>
+        </li>
+        <li>
           <a href={site.blog} target="_blank" rel="noopener noreferrer">Blog</a>
         </li>
       </ul>
@@ -38,6 +41,11 @@ const year = new Date().getFullYear();
         </li>
         <li>
           <a href="/stores/redbubble/">Redbubble</a>
+        </li>
+        <li>
+          <a href={realmClash.href} target="_blank" rel="noopener noreferrer">
+            {realmClash.name}
+          </a>
         </li>
       </ul>
     </div>

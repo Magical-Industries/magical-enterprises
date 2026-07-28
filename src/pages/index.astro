@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreCard from '../components/StoreCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CTA from '../components/CTA.astro';
-import { site, stores, featuredProducts, expertise, about } from '../data/site';
+import { site, stores, featuredProducts, expertise, about, realmClash } from '../data/site';
 ---
 
 <BaseLayout>
@@ -90,6 +90,67 @@ import { site, stores, featuredProducts, expertise, about } from '../data/site';
             <StoreCard store={store} />
           </div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Realm Clash -->
+  <section class="section realm-section" id="realm-clash">
+    <div class="container">
+      <div class="realm-panel reveal">
+        <div class="realm-copy">
+          <p class="section-label">{realmClash.category}</p>
+          <h2>
+            <span class="gold-text">{realmClash.name}</span>
+            <br />
+            {realmClash.tagline}
+          </h2>
+          <p class="realm-blurb">{realmClash.blurb}</p>
+          <p class="realm-desc">{realmClash.description}</p>
+          <div class="btn-row">
+            <a
+              class="btn btn-primary"
+              href={realmClash.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {realmClash.cta}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="btn btn-ghost"
+              href={`${realmClash.href}/rules.html`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Learn the rules
+            </a>
+          </div>
+        </div>
+        <div class="realm-visual" aria-hidden="true">
+          <div class="realm-logo-orb">
+            <img
+              src={realmClash.logo}
+              alt=""
+              width="200"
+              height="200"
+              class="realm-logo"
+              loading="lazy"
+            />
+          </div>
+          <div class="realm-fan">
+            {realmClash.cards.map((card, i) => (
+              <img
+                src={card.src}
+                alt=""
+                width="140"
+                height="210"
+                class={`realm-card realm-card-${i + 1}`}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -391,6 +452,139 @@ import { site, stores, featuredProducts, expertise, about } from '../data/site';
     }
     50% {
       transform: translateY(4px);
+    }
+  }
+
+  .realm-section {
+    padding-top: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .realm-panel {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    border-radius: var(--radius);
+    border: 1px solid rgba(240, 193, 75, 0.2);
+    background:
+      radial-gradient(ellipse 55% 70% at 85% 30%, rgba(91, 61, 158, 0.35), transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(224, 90, 72, 0.12), transparent 55%),
+      linear-gradient(145deg, rgba(30, 22, 48, 0.95), rgba(10, 6, 20, 0.98));
+    box-shadow: var(--glow-purple), 0 24px 60px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    position: relative;
+  }
+
+  @media (min-width: 900px) {
+    .realm-panel {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+    }
+  }
+
+  .realm-copy h2 {
+    margin-bottom: 0.9rem;
+  }
+
+  .realm-blurb {
+    font-size: 1.1rem;
+    color: var(--cream);
+    max-width: 34rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .realm-desc {
+    max-width: 34rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .realm-visual {
+    position: relative;
+    min-height: 18rem;
+    display: grid;
+    place-items: center;
+  }
+
+  .realm-logo-orb {
+    width: min(100%, 11rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 40% 35%, rgba(240, 193, 75, 0.2), transparent 45%),
+      radial-gradient(circle at 60% 70%, rgba(91, 61, 158, 0.5), transparent 55%),
+      rgba(14, 10, 26, 0.75);
+    border: 1px solid rgba(240, 193, 75, 0.22);
+    box-shadow: var(--glow-purple), inset 0 0 40px rgba(91, 61, 158, 0.3);
+    z-index: 2;
+  }
+
+  .realm-logo {
+    width: 68%;
+    height: auto;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+  }
+
+  .realm-fan {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .realm-card {
+    position: absolute;
+    width: 5.75rem;
+    height: auto;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(240, 193, 75, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    object-fit: cover;
+    aspect-ratio: 2 / 3;
+    background: #0a0614;
+  }
+
+  .realm-card-1 {
+    transform: translate(-6.2rem, 0.4rem) rotate(-14deg);
+  }
+
+  .realm-card-2 {
+    transform: translate(-2.4rem, -1.1rem) rotate(-5deg);
+  }
+
+  .realm-card-3 {
+    transform: translate(2.4rem, -1.1rem) rotate(5deg);
+  }
+
+  .realm-card-4 {
+    transform: translate(6.2rem, 0.4rem) rotate(14deg);
+  }
+
+  @media (max-width: 560px) {
+    .realm-card {
+      width: 4.4rem;
+    }
+
+    .realm-card-1 {
+      transform: translate(-4.6rem, 0.5rem) rotate(-12deg);
+    }
+
+    .realm-card-2 {
+      transform: translate(-1.7rem, -0.8rem) rotate(-4deg);
+    }
+
+    .realm-card-3 {
+      transform: translate(1.7rem, -0.8rem) rotate(4deg);
+    }
+
+    .realm-card-4 {
+      transform: translate(4.6rem, 0.5rem) rotate(12deg);
+    }
+
+    .realm-logo-orb {
+      width: 8.5rem;
     }
   }
 
