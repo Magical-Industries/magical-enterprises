@@ -23,6 +23,7 @@ export const site = {
   nav: [
     { name: 'Home', href: '/' },
     { name: 'Stores', href: '/stores/' },
+    { name: 'Guides', href: '/guides/' },
     { name: 'About', href: '/about/' },
     { name: 'Contact', href: '/contact/' },
   ],

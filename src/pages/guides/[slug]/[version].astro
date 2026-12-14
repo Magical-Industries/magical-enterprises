@@ -1,0 +1,25 @@
+---
+import GuideFrame from '../../../components/GuideFrame.astro';
+import { findVersion, guides, guideHref, latestVersion } from '../../../data/guides';
+
+export function getStaticPaths() {
+  return guides.flatMap((guide) =>
+    guide.versions.map((version) => ({
+      params: { slug: guide.slug, version: version.version },
+      props: { guide, version: version.version },
+    })),
+  );
+}
+
+const { guide, version: versionId } = Astro.props;
+const version = findVersion(guide, versionId);
+if (!version) {
+  return Astro.redirect('/guides/');
+}
+
+if (version.version === latestVersion(guide).version) {
+  return Astro.redirect(guideHref(guide.slug));
+}
+---
+
+<GuideFrame guide={guide} version={version} isLatest={false} />

@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import {
+  formatPublished,
+  guideDownloadName,
+  guideHref,
+  guideVersionHref,
+  latestVersion,
+  type Guide,
+  type GuideVersion,
+} from '../data/guides';
+
+interface Props {
+  guide: Guide;
+  version: GuideVersion;
+  /** True on the permanent URL, which always serves the newest file. */
+  isLatest: boolean;
+}
+
+const { guide, version, isLatest } = Astro.props;
+const latest = latestVersion(guide);
+const href = guideHref(guide.slug);
+const permalink = new URL(href, site.url);
+const permalinkLabel = `${permalink.host}${permalink.pathname}`;
+const older = guide.versions.filter((entry) => entry.version !== latest.version);
+const downloadName = guideDownloadName(guide, version.version);
+const frameTitle = `${guide.title} ${guide.kind.toLowerCase()}, version ${version.version}`;
+---
+
+<BaseLayout
+  title={`${guide.title} ${guide.kind.toLowerCase()}`}
+  description={guide.summary}
+  ogImage={guide.cover}
+  variant="reader"
+  noindex={!isLatest}
+>
+  <div class="reader">
+    {
+      !isLatest && (
+        <p class="notice">
+          You are reading version {version.version}.{' '}
+          <a href={href}>Open the latest guide</a>
+        </p>
+      )
+    }
+
+    <div class="docbar">
+      <div class="doc-id">
+        <a class="crumb" href="/guides/">Guides</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <h1>{guide.title}</h1>
+        <span class="chip">{guide.kind}</span>
+        <span class="chip version-chip">
+          v{version.version}
+          {isLatest ? ' · latest' : ''}
+        </span>
+      </div>
+
+      <div class="doc-actions">
+        <p class="permalink">
+          <span class="sr-only">Permanent link, always the latest version. </span>
+          <a href={href}>{permalinkLabel}</a>
+        </p>
+        <a class="btn btn-ghost" href={version.file} download={downloadName}>
+          Download
+        </a>
+      </div>
+    </div>
+
+    {
+      isLatest && older.length > 0 && (
+        <details class="earlier">
+          <summary>Earlier versions</summary>
+          <ul>
+            {older.map((entry) => (
+              <li>
+                <a href={guideVersionHref(guide.slug, entry.version)}>
+                  Version {entry.version}
+                </a>
+                <span> · {formatPublished(entry.published)}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+
+    <div class="stage">
+      <iframe
+        src={`${version.file}#view=FitH`}
+        title={frameTitle}
+        class="sheet"
+      >
+        <p class="fallback">
+          This browser can’t show the guide in the page.
+          <a href={version.file}>Open the PDF</a>
+        </p>
+      </iframe>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(body.is-reader) {
+    overflow: hidden;
+  }
+
+  :global(body.is-reader .site) {
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+
+  :global(body.is-reader main) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    padding-top: var(--header-h);
+  }
+
+  .reader {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    background: rgba(7, 4, 15, 0.72);
+  }
+
+  .notice {
+    margin: 0;
+    padding: 0.55rem 1rem;
+    background: rgba(240, 193, 75, 0.12);
+    border-bottom: 1px solid rgba(240, 193, 75, 0.28);
+    color: var(--cream);
+    font-size: 0.92rem;
+  }
+
+  .docbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(14, 10, 26, 0.94);
+  }
+
+  .doc-id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    min-width: 0;
+  }
+
+  .crumb {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .crumb:hover {
+    color: var(--cream);
+  }
+
+  .sep {
+    color: var(--text-muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .version-chip {
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+
+  .doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .permalink {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .permalink a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .permalink a:hover {
+    color: var(--gold);
+  }
+
+  .doc-actions .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .doc-actions .btn:hover {
+    transform: none;
+  }
+
+  .earlier {
+    padding: 0.35rem 1rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .earlier summary {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .earlier ul {
+    list-style: none;
+    margin: 0.45rem 0 0;
+    padding: 0;
+  }
+
+  .earlier li {
+    margin: 0.2rem 0;
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    padding: 0.75rem;
+  }
+
+  .sheet {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(240, 193, 75, 0.22);
+    border-radius: 0.85rem;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .fallback {
+    padding: 1.5rem;
+  }
+</style>

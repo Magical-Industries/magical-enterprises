@@ -8,4 +8,7 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  redirects: {
+    '/guides/goalracers/': '/guides/goal-racers/',
+  },
 });

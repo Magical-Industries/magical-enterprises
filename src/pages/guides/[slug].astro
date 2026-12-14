@@ -1,0 +1,15 @@
+---
+import GuideFrame from '../../components/GuideFrame.astro';
+import { guides, latestVersion } from '../../data/guides';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+---
+
+<GuideFrame guide={guide} version={latestVersion(guide)} isLatest={true} />

@@ -4,6 +4,7 @@ import StoreCard from '../components/StoreCard.astro';
 import ProductCard from '../components/ProductCard.astro';
 import CTA from '../components/CTA.astro';
 import { site, stores, featuredProducts, expertise, about, realmClash } from '../data/site';
+import { guideHref, guides, latestVersion } from '../data/guides';
 ---
 
 <BaseLayout>
@@ -152,6 +153,40 @@ import { site, stores, featuredProducts, expertise, about, realmClash } from '..
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  <section class="section" id="guides">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="section-label">Guides</p>
+        <h2>Build it from the current manual</h2>
+        <p>
+          Assembly guides live on a permanent address. Opening one always shows the latest version,
+          framed by this site.
+        </p>
+      </div>
+      <ul class="home-guides">
+        {
+          guides.map((guide) => {
+            const latest = latestVersion(guide);
+            return (
+              <li class="reveal">
+                <a class="home-guide card" href={guideHref(guide.slug)}>
+                  <img src={guide.cover} alt="" width="160" height="120" />
+                  <span class="home-guide-copy">
+                    <span class="chip">{guide.kind}</span>
+                    <h3>{guide.title}</h3>
+                    <p>{guide.summary}</p>
+                    <span class="meta">Version {latest.version} · latest</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
     </div>
   </section>
 
@@ -585,6 +620,67 @@ import { site, stores, featuredProducts, expertise, about, realmClash } from '..
 
     .realm-logo-orb {
       width: 8.5rem;
+    }
+  }
+
+  .home-guides {
+    display: grid;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home-guide {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0;
+    text-decoration: none;
+    color: inherit;
+    max-width: 44rem;
+  }
+
+  .home-guide:hover {
+    color: inherit;
+  }
+
+  .home-guide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+  }
+
+  .home-guide-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1.15rem 1.25rem;
+  }
+
+  .home-guide-copy h3 {
+    margin: 0.15rem 0 0;
+  }
+
+  .home-guide-copy p {
+    margin: 0;
+  }
+
+  .home-guide-copy .meta {
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .home-guide {
+      grid-template-columns: 1fr;
+    }
+
+    .home-guide img {
+      height: 9rem;
     }
   }
 

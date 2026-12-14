@@ -1,9 +1,15 @@
 ---
 import { site } from '../data/site';
+
+interface Props {
+  solid?: boolean;
+}
+
+const { solid = false } = Astro.props;
 const path = Astro.url.pathname;
 ---
 
-<header class="header" id="site-header">
+<header class:list={['header', { 'is-solid': solid }]} id="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} home`}>
       <img src="/images/logo.png" alt="" width="48" height="32" class="brand-mark" />
@@ -57,6 +63,12 @@ const path = Astro.url.pathname;
 
   .header.is-scrolled {
     background: rgba(7, 4, 15, 0.78);
+    backdrop-filter: blur(16px) saturate(1.2);
+    border-bottom-color: var(--border);
+  }
+
+  .header.is-solid {
+    background: rgba(7, 4, 15, 0.94);
     backdrop-filter: blur(16px) saturate(1.2);
     border-bottom-color: var(--border);
   }

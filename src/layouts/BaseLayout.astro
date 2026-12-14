@@ -8,12 +8,17 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Reader pages keep the site header and fill the viewport with the document. */
+  variant?: 'default' | 'reader';
+  noindex?: boolean;
 }
 
 const {
   title = site.name,
   description = site.description,
   ogImage = '/images/logo.png',
+  variant = 'default',
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title === site.name ? `${site.name} · ${site.tagline}` : `${title} · ${site.name}`;
@@ -27,6 +32,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content={site.name} />
     <meta name="theme-color" content="#07040f" />
     <link rel="canonical" href={canonical} />
@@ -53,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class:list={[{ 'is-reader': variant === 'reader' }]}>
     <div class="stars" aria-hidden="true">
       {
         Array.from({ length: 40 }).map((_, i) => (
@@ -64,11 +70,11 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       }
     </div>
     <div class="site">
-      <Header />
+      <Header solid={variant === 'reader'} />
       <main>
         <slot />
       </main>
-      <Footer />
+      {variant !== 'reader' && <Footer />}
     </div>
     <script>
       const observer = new IntersectionObserver(
